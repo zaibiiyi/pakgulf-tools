@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salary Tax Calculator Pakistan 2026-27 — FBR Slabs | PakGulf Tools</title><meta name="description" content="Calculate Pakistan salaried income tax 2026-27 with FBR slabs: monthly tax deduction and take-home pay, Urdu guide included.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>Pakistan Salary Tax Calculator 2026-27 (FBR Slabs)</h1>
+<p class="urdu">اپنی ماہانہ تنخواہ لکھیں اور جانیں کہ FBR کے 2026-27 سلیب کے مطابق کتنا ٹیکس کٹے گا اور گھر کتنی تنخواہ آئے گی۔ سالانہ 6 لاکھ روپے تک تنخواہ ٹیکس فری ہے۔</p>
+<div class="card"><label>Monthly salary (Rs)</label><input id="sal" type="number" value="150000">
+<button onclick="calc()">Calculate Tax</button><div class="result" id="out"></div></div>
+<h2>FBR salaried slabs 2026-27</h2>
+<table><tr><th>Annual salary</th><th>Tax</th></tr>
+<tr><td>Up to Rs 600,000</td><td>0%</td></tr>
+<tr><td>600,001 – 1,200,000</td><td>1% above 600,000</td></tr>
+<tr><td>1,200,001 – 2,200,000</td><td>Rs 6,000 + 11% above 1,200,000</td></tr>
+<tr><td>2,200,001 – 3,200,000</td><td>Rs 116,000 + 20% above 2,200,000</td></tr>
+<tr><td>3,200,001 – 4,100,000</td><td>Rs 316,000 + 25% above 3,200,000</td></tr>
+<tr><td>4,100,001 – 5,600,000</td><td>Rs 541,000 + 29% above 4,100,000</td></tr>
+<tr><td>5,600,001 – 7,000,000</td><td>Rs 976,000 + 32% above 5,600,000</td></tr>
+<tr><td>Above 7,000,000</td><td>Rs 1,424,000 + 35% above 7,000,000</td></tr></table>
+<p class="small">Source: Finance Act 2026, Income Tax Ordinance First Schedule (salaried), checked 13 Dec 2026. 9% surcharge on salaried income abolished for 2026-27. Allowances/exemptions not included — confirm on FBR Iris.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>Kitni salary tax-free hai?</b></p><p>Saalana Rs 600,000 tak (mahana Rs 50,000) tax-free hai.</p></div><div class="faq"><p><b>150,000 mahana par kitna tax?</b></p><p>Saalana 18 lakh par tax takreeban Rs 72,000 saalana yani Rs 6,000 mahana banta hai — upar calculator se check karein.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../pta-tax-calculator/">PTA Tax Calculator</a></li><li><a href="../sar-to-pkr/">SAR to PKR Converter</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a></li><li><a href="../image-compressor/">Image Compressor</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function salaryTax(a){var s=[[600000,0,0],[1200000,0,.01],[2200000,6000,.11],[3200000,116000,.20],[4100000,316000,.25],[5600000,541000,.29],[7000000,976000,.32],[1e12,1424000,.35]];var prev=0;for(var i=0;i<s.length;i++){if(a<=s[i][0])return s[i][1]+(a-prev)*s[i][2];prev=s[i][0];}return 0;}
+function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK');}
+function calc(){var m=+document.getElementById('sal').value,a=m*12,t=salaryTax(a),o=document.getElementById('out');o.style.display='block';
+o.innerHTML='Annual salary: '+fmt(a)+'<br>Annual tax: <b>'+fmt(t)+'</b><br>Monthly tax: <b>'+fmt(t/12)+'</b><br>Monthly take-home: <b>'+fmt(m-t/12)+'</b>';}</script></body></html>

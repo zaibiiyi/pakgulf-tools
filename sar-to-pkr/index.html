@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAR to PKR Converter — Saudi Riyal Rate in Pakistan Today | PakGulf Tools</title><meta name="description" content="Convert Saudi Riyal (SAR) to Pakistani Rupee (PKR) with editable rate. Indicative rate 1 SAR = 73.93 PKR on 13 Dec 2026.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>SAR to PKR Converter — Saudi Riyal to Pakistani Rupee</h1>
+<p class="urdu">سعودی ریال کو پاکستانی روپے میں اور روپے کو ریال میں تبدیل کریں۔ نیچے دیا گیا ریٹ 13 دسمبر 2026 کا اشارتی (indicative) ریٹ ہے — آپ اپنا بینک/ایکسچینج کا ریٹ لکھ کر بھی حساب کر سکتے ہیں۔</p>
+<div class="card"><label>Amount (SAR)</label><input id="sar" type="number" value="1000">
+<label>Rate: 1 SAR = PKR (editable)</label><input id="rate" type="number" value="73.93" step="0.0001">
+<button onclick="calc()">Convert</button><div class="result" id="out"></div>
+<label>Amount (PKR) — reverse</label><input id="pkr" type="number" value="100000">
+<button onclick="calc2()">Convert PKR to SAR</button><div class="result" id="out2"></div></div>
+<h2>About the rate</h2><p>Indicative mid-market rate on 13 Dec 2026: <b>1 SAR = 73.93 PKR</b> (sources: ExchangeRate-API via gccguide/calculatorcafe, checked 13 Dec 2026). Saudi riyal is pegged to the US dollar at 3.75, so SAR→PKR moves only when PKR moves. Banks and exchange houses add a margin (often 0.5–2%), so the amount you receive when sending money home will be slightly lower. Always confirm the live rate with your bank/remittance app before sending.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>1000 SAR kitne PKR bante hain?</b></p><p>73.93 ke rate par 1000 SAR ≈ Rs 73,930. Rate roz badalta hai, upar apna rate likh kar check karein.</p></div><div class="faq"><p><b>Pakistan paisay bhejne par kitna milega?</b></p><p>Bank/exchange margin ki wajah se mid-market rate se kuch kam milega. Bhejne se pehle app ka final rate dekhein.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../pta-tax-calculator/">PTA Tax Calculator</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a></li><li><a href="../image-compressor/">Image Compressor</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function fmt(n,d){return n.toLocaleString('en-PK',{maximumFractionDigits:d||0});}
+function calc(){var a=+document.getElementById('sar').value,r=+document.getElementById('rate').value,o=document.getElementById('out');o.style.display='block';o.innerHTML=fmt(a)+' SAR = <b>Rs '+fmt(a*r)+'</b> <span class="small">(rate '+r+')</span>';}
+function calc2(){var a=+document.getElementById('pkr').value,r=+document.getElementById('rate').value,o=document.getElementById('out2');o.style.display='block';o.innerHTML='Rs '+fmt(a)+' = <b>'+fmt(a/r,2)+' SAR</b>';}</script></body></html>

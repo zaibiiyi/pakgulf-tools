@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hijri to Gregorian Date Converter + Iqama Expiry Calculator | PakGulf Tools</title><meta name="description" content="Convert Hijri (Umm al-Qura) dates to Gregorian and back, and calculate days remaining to iqama/visa expiry. Urdu guide included.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>Hijri Date Converter + Iqama Expiry Days Calculator</h1>
+<p class="urdu">ہجری تاریخ کو انگریزی (گریگورین) میں اور انگریزی کو ہجری میں تبدیل کریں۔ اقامہ یا کسی بھی تاریخ کی میعاد ختم ہونے میں کتنے دن باقی ہیں، یہ بھی معلوم کریں۔ نوٹ: سعودی عرب میں سرکاری ہجری تاریخ چاند دیکھنے سے ایک دن آگے پیچھے ہو سکتی ہے۔</p>
+<div class="card"><label>Gregorian date</label><input id="gdate" type="date">
+<button onclick="g2h()">Convert to Hijri</button><div class="result" id="out"></div>
+<label>Hijri date (YYYY-MM-DD, e.g. 1448-06-15)</label><input id="hdate" type="text" placeholder="1448-06-15">
+<button onclick="h2g()">Convert to Gregorian</button><div class="result" id="out2"></div>
+<label>Expiry date (iqama / visa / passport)</label><input id="exp" type="date">
+<button onclick="days()">Days remaining</button><div class="result" id="out3"></div></div>
+<h2>How it works</h2><p>Conversion uses the Islamic (Umm al-Qura) calendar built into your browser. Saudi official dates follow moon sighting, so a one-day difference is possible — for iqama/visa matters always confirm on Absher/Muqeem. This tool does not collect your iqama number or any personal data.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>Iqama expiry kaise check karein?</b></p><p>Upar expiry date likhein, baqi din maloom ho jayenge. Asal tareekh Absher/Muqeem se confirm karein.</p></div><div class="faq"><p><b>Hijri tareekh ek din farq kyun ho sakti hai?</b></p><p>Saudi official calendar chand dekhne par hai, calculator Umm al-Qura hisaab use karta hai.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../pta-tax-calculator/">PTA Tax Calculator</a></li><li><a href="../sar-to-pkr/">SAR to PKR Converter</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../image-compressor/">Image Compressor</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function g2h(){var v=document.getElementById('gdate').value;if(!v)return;var d=new Date(v+'T12:00:00');var s=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d);var o=document.getElementById('out');o.style.display='block';o.innerHTML='Hijri: <b>'+s+'</b>';}
+function h2g(){var v=document.getElementById('hdate').value.trim().split('-');if(v.length!=3)return;var hy=+v[0],hm=+v[1],hd=+v[2];var base=new Date();var fmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{day:'numeric',month:'numeric',year:'numeric'});var lo=new Date(1900,0,1).getTime(),hi=new Date(2100,0,1).getTime(),found=null;
+for(var i=0;i<60;i++){var mid=new Date((lo+hi)/2);var p=fmt.formatToParts(mid),y=+p.find(x=>x.type=='year').value,m=+p.find(x=>x.type=='month').value,d=+p.find(x=>x.type=='day').value;var cmp=(y-hy)||(m-hm)||(d-hd);if(cmp==0){found=mid;break;}if(cmp<0)lo=mid.getTime();else hi=mid.getTime();}
+var o=document.getElementById('out2');o.style.display='block';o.innerHTML=found?('Gregorian: <b>'+found.toDateString()+'</b>'):'Date not found — format YYYY-MM-DD check karein.';}
+function daysLeft(exp,now){return Math.ceil((exp-now)/86400000);}
+function days(){var v=document.getElementById('exp').value;if(!v)return;var e=new Date(v+'T12:00:00'),n=new Date();n.setHours(12,0,0,0);var d=daysLeft(e,n);var o=document.getElementById('out3');o.style.display='block';o.innerHTML=d>=0?('<b>'+d+' days</b> remaining'):'<b>Expired</b> '+(-d)+' days ago';}</script></body></html>

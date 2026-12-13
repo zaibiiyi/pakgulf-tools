@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PTA Tax Calculator 2026-27 — Mobile Tax Pakistan (Passport vs CNIC) | PakGulf Tools</title><meta name="description" content="Calculate estimated PTA/DIRBS mobile tax in Pakistan 2026-27 by phone value in USD. Passport vs CNIC filer/non-filer, with official slab table.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>PTA Tax Calculator 2026-27 — Mobile Phone Tax in Pakistan</h1>
+<p class="urdu">بیرون ملک سے لائے گئے موبائل پر پی ٹی اے (DIRBS) ٹیکس کا اندازہ لگائیں۔ پاسپورٹ پر رجسٹریشن سستی پڑتی ہے کیونکہ اس پر انکم ٹیکس نہیں لگتا؛ شناختی کارڈ (CNIC) پر انکم ٹیکس شامل ہوتا ہے اور نان فائلر کے لیے دوگنا۔ اصل رقم ہمیشہ DIRBS کی PSID سلپ پر ہوتی ہے۔</p>
+<div class="card">
+<label>Phone value (USD) — FBR assessed / customs value</label><input id="usd" type="number" value="700" min="1">
+<label>USD to PKR rate</label><input id="rate" type="number" value="276.75" step="0.01">
+<label>Registration route</label><select id="route"><option value="passport">Passport (within 60 days of arrival)</option><option value="filer">CNIC — Filer</option><option value="nonfiler">CNIC — Non-filer</option></select>
+<button onclick="calc()">Calculate PTA Tax</button><div class="result" id="out"></div></div>
+<h2>How PTA tax is calculated</h2>
+<p>"PTA tax" is really FBR tax collected through PTA's DIRBS system: regulatory duty (fixed by value slab, SRO 1064(I)/2026 from 1 July 2026), mobile handset levy, sales tax (18% of value up to USD 500, 25% above), plus income tax only on CNIC registration (doubled for non-filers). The value used is FBR's assessed value for your model, not your shop receipt.</p>
+<table><tr><th>Phone value (USD)</th><th>Regulatory duty</th><th>Levy</th><th>Sales tax</th><th>Income tax (CNIC filer)</th></tr>
+<tr><td>Up to 30</td><td>Rs 240</td><td>Rs 100</td><td>18%</td><td>Rs 100</td></tr>
+<tr><td>31–100</td><td>Rs 2,400</td><td>Rs 200</td><td>18%</td><td>Rs 100</td></tr>
+<tr><td>101–200</td><td>Rs 6,000</td><td>Rs 200</td><td>18%</td><td>Rs 100</td></tr>
+<tr><td>201–350</td><td>Rs 8,800</td><td>Rs 1,800</td><td>18%</td><td>Rs 970</td></tr>
+<tr><td>351–500</td><td>Rs 12,000</td><td>Rs 4,000</td><td>18%</td><td>Rs 5,000</td></tr>
+<tr><td>501–700</td><td>Rs 17,600</td><td>Rs 8,000</td><td>25%</td><td>Rs 11,500</td></tr>
+<tr><td>Above 700</td><td>Rs 17,600</td><td>Rs 16,000</td><td>25%</td><td>Rs 11,500</td></tr></table>
+<p class="small">Sources: SRO 1064(I)/2026 regulatory duty; Sales Tax Act Ninth Schedule; rates checked 13 Dec 2026 against published 2026-27 tables. Confirm final amount on dirbs.pta.gov.pk PSID before paying.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>Passport par tax kam kyun hai?</b></p><p>Passport registration (arrival ke 60 din ke andar) par income tax nahi lagta, is liye total kam hota hai.</p></div><div class="faq"><p><b>Kya ye exact amount hai?</b></p><p>Nahi, ye estimate hai. FBR ki assessed value aur DIRBS PSID hi final amount hai.</p></div><div class="faq"><p><b>Non-filer ko kitna extra dena parta hai?</b></p><p>CNIC par income tax non-filer ke liye do guna ho jata hai; baqi duty/levy/sales tax wahi rehta hai.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../sar-to-pkr/">SAR to PKR Converter</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a></li><li><a href="../image-compressor/">Image Compressor</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function slab(u){var s=[[30,240,100,.18,100],[100,2400,200,.18,100],[200,6000,200,.18,100],[350,8800,1800,.18,970],[500,12000,4000,.18,5000],[700,17600,8000,.25,11500],[1e9,17600,16000,.25,11500]];for(var i=0;i<s.length;i++)if(u<=s[i][0])return s[i];}
+function ptaTax(usd,rate,route){var s=slab(usd),st=usd*rate*s[3],it=route=='passport'?0:(route=='filer'?s[4]:s[4]*2);return{rd:s[1],levy:s[2],salesTax:st,incomeTax:it,total:s[1]+s[2]+st+it};}
+function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK');}
+function calc(){var u=+document.getElementById('usd').value,r=+document.getElementById('rate').value,rt=document.getElementById('route').value;var t=ptaTax(u,r,rt);var o=document.getElementById('out');o.style.display='block';
+o.innerHTML='Estimated PTA tax: <b>'+fmt(t.total)+'</b><br>Regulatory duty: '+fmt(t.rd)+'<br>Handset levy: '+fmt(t.levy)+'<br>Sales tax: '+fmt(t.salesTax)+'<br>Income tax: '+fmt(t.incomeTax)+'<br><span class="small">Estimate only — final amount DIRBS PSID par hoga.</span>';}</script></body></html>

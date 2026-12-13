@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zakat Calculator Pakistan — Gold, Silver, Cash Nisab | PakGulf Tools</title><meta name="description" content="Calculate zakat 2.5% on cash, gold (87.48g nisab), silver (612.36g nisab) and trade goods in rupees, Urdu explanation included.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>Zakat Calculator — Cash, Gold, Silver &amp; Trade Goods</h1>
+<p class="urdu">زکاۃ کل قابلِ زکاۃ مال کا 2.5 فیصد (چالیسواں حصہ) ہے، جب مال نصاب سے زیادہ ہو اور اس پر ایک قمری سال گزر چکا ہو۔ سونے کا نصاب 87.48 گرام (7.5 تولہ) اور چاندی کا نصاب 612.36 گرام (52.5 تولہ) ہے۔ نقدی اور دیگر مال کے ساتھ عام طور پر چاندی کا نصاب لاگو ہوتا ہے۔</p>
+<div class="card">
+<label>Cash &amp; bank balance (Rs)</label><input id="cash" type="number" value="0">
+<label>Gold weight (grams)</label><input id="goldg" type="number" value="0" step="0.01">
+<label>Gold rate per gram (Rs)</label><input id="goldr" type="number" value="0">
+<label>Silver weight (grams)</label><input id="silg" type="number" value="0" step="0.01">
+<label>Silver rate per gram (Rs)</label><input id="silr" type="number" value="0">
+<label>Trade goods / business stock value (Rs)</label><input id="trade" type="number" value="0">
+<label>Debts due now (Rs) — minus</label><input id="debt" type="number" value="0">
+<label>Nisab basis</label><select id="basis"><option value="silver">Silver nisab 612.36g (cash/mixed wealth)</option><option value="gold">Gold nisab 87.48g (only gold)</option></select>
+<button onclick="calc()">Calculate Zakat</button><div class="result" id="out"></div></div>
+<h2>Method &amp; sources</h2><p>Zakat = 2.5% × (cash + gold value + silver value + trade goods − debts due), if net wealth is at or above nisab. Nisab weights: gold 87.48g (7.5 tola), silver 612.36g (52.5 tola) — Hanafi standard used in Pakistan (Zakat &amp; Ushr Ordinance 1980; Darul Uloom Deoband fatwa). Enter today's gold/silver rate per gram yourself for an accurate nisab in rupees. This calculator is an arithmetic aid, not a fatwa — for your specific case, consult a scholar.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>Nisab kitna hai?</b></p><p>Sona 87.48 gram (7.5 tola), chandi 612.36 gram (52.5 tola). Naqdi ke saath aam tor par chandi ka nisab lagta hai.</p></div><div class="faq"><p><b>Zakat kitne percent hai?</b></p><p>2.5% yani kul qabil-e-zakat maal ka chaliswan hissa, jab ek qamri saal guzar chuka ho.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../pta-tax-calculator/">PTA Tax Calculator</a></li><li><a href="../sar-to-pkr/">SAR to PKR Converter</a></li><li><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a></li><li><a href="../image-compressor/">Image Compressor</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function fmt(n){return 'Rs '+Math.round(n).toLocaleString('en-PK');}
+function zakat(cash,gg,gr,sg,sr,trade,debt,basis){var gold=gg*gr,silver=sg*sr,net=cash+gold+silver+trade-debt;var nisab=basis=='gold'?87.48*gr:612.36*sr;var due=(nisab>0&&net>=nisab)?net*0.025:0;return{net:net,nisab:nisab,due:due};}
+function v(id){return +document.getElementById(id).value||0;}
+function calc(){var t=zakat(v('cash'),v('goldg'),v('goldr'),v('silg'),v('silr'),v('trade'),v('debt'),document.getElementById('basis').value);var o=document.getElementById('out');o.style.display='block';
+o.innerHTML='Net zakatable wealth: '+fmt(t.net)+'<br>Nisab: '+fmt(t.nisab)+'<br>Zakat due (2.5%): <b>'+fmt(t.due)+'</b>'+(t.due==0?'<br><span class="small">Nisab se kam hai ya rate darj nahi — zakat wajib nahi (estimate).</span>':'');}</script></body></html>

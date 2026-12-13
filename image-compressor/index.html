@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Compressor Online — Reduce JPG/PNG Size Free, No Upload | PakGulf Tools</title><meta name="description" content="Compress and resize images in your browser with quality control. Private: no file is uploaded to any server.">
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><a href="../">PakGulf Tools</a><p>Pakistan aur Gulf ke liye muft online tools — <span class="urdu">پاکستان اور خلیج کے لیے مفت آن لائن ٹولز</span></p></header>
+<nav><a href="../">Home</a><a href="../pta-tax-calculator/">PTA Tax Calculator</a><a href="../sar-to-pkr/">SAR to PKR Converter</a><a href="../zakat-calculator/">Zakat Calculator</a><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a><a href="../emi-calculator/">EMI / Loan Calculator</a><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a><a href="../image-compressor/">Image Compressor</a></nav><main><h1>Image Compressor — Compress JPG/PNG Online (No Upload)</h1>
+<p class="urdu">تصویر کا سائز کم کریں — تصویر آپ کے موبائل/کمپیوٹر میں ہی کمپریس ہوتی ہے، کسی سرور پر اپ لوڈ نہیں ہوتی، اس لیے مکمل پرائیویٹ ہے۔</p>
+<div class="card"><label>Select image</label><input id="file" type="file" accept="image/*">
+<label>Quality (10–95)</label><input id="q" type="number" value="70" min="10" max="95">
+<label>Max width (px, 0 = original)</label><input id="w" type="number" value="1280">
+<button onclick="run()">Compress Image</button><div class="result" id="out"></div><div id="prev"></div></div>
+<h2>How it works</h2><p>Your image is redrawn on a canvas in your own browser and saved as JPEG at the quality you choose. Nothing is uploaded. Lower quality = smaller file. Good for WhatsApp, forms and websites with size limits.</p>
+<h2>FAQs / عام سوالات</h2><div class="faq"><p><b>Kya meri tasveer upload hoti hai?</b></p><p>Nahi. Sab kuch aap ke browser mein hota hai, server par kuch nahi jata.</p></div><div class="faq"><p><b>Kitni quality rakhoon?</b></p><p>Aam tor par 60–75 quality mein size bohat kam ho jata hai aur tasveer saaf rehti hai.</p></div>
+<h2>More free tools / مزید ٹولز</h2><ul><li><a href="../pta-tax-calculator/">PTA Tax Calculator</a></li><li><a href="../sar-to-pkr/">SAR to PKR Converter</a></li><li><a href="../zakat-calculator/">Zakat Calculator</a></li><li><a href="../salary-tax-calculator/">Pakistan Salary Tax Calculator 2026-27</a></li><li><a href="../emi-calculator/">EMI / Loan Calculator</a></li><li><a href="../hijri-date-converter/">Hijri Date Converter + Iqama Expiry</a></li></ul>
+<div class="note"><b>Disclaimer:</b> Ye sirf estimate hai — official source se confirm karein. <span class="urdu">یہ صرف اندازہ ہے، سرکاری ذریعے سے تصدیق ضرور کریں۔</span></div>
+</main><footer><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a>
+<p>PakGulf Tools — free calculators for Pakistan and Gulf users. No sign-up, calculations run in your browser.</p></footer>
+<script>function run(){var f=document.getElementById('file').files[0];if(!f){alert('Pehle image select karein');return;}
+var q=Math.min(95,Math.max(10,+document.getElementById('q').value))/100,mw=+document.getElementById('w').value;
+var img=new Image();img.onload=function(){var w=img.width,h=img.height;if(mw>0&&w>mw){h=Math.round(h*mw/w);w=mw;}
+var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);
+c.toBlob(function(b){var url=URL.createObjectURL(b);var o=document.getElementById('out');o.style.display='block';
+o.innerHTML='Original: <b>'+Math.round(f.size/1024)+' KB</b> → Compressed: <b>'+Math.round(b.size/1024)+' KB</b> ('+w+'×'+h+')<br><a href="'+url+'" download="compressed.jpg"><b>Download compressed image</b></a>';
+document.getElementById('prev').innerHTML='<img class="preview" src="'+url+'">';},'image/jpeg',q);};
+img.src=URL.createObjectURL(f);}</script></body></html>
