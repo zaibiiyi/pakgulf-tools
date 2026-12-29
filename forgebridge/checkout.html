@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — Forgebridge Technical Board</title>
+<meta name="description" content="Pay USD 9.99 one-time via Paddle for your verified Forgebridge digital certificate.">
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<style>
+  body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:24px}
+  main{max-width:560px;margin:40px auto;background:#1e293b;border:1px solid #334155;border-radius:16px;padding:32px}
+  h1{font-size:26px;margin:0 0 8px}
+  .price{font-size:32px;font-weight:800;color:#38bdf8;margin:16px 0 4px}
+  label{display:block;margin:18px 0 6px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:#e2e8f0;font-size:16px}
+  button{width:100%;margin-top:20px;padding:15px;border:0;border-radius:10px;background:#0284c7;color:#fff;font-size:18px;font-weight:700;cursor:pointer}
+  button:hover{background:#0369a1}
+  #status{margin-top:16px;min-height:1.2em}
+  .muted{color:#94a3b8;font-size:14px}
+  a{color:#7dd3fc}
+</style>
+</head>
+<body>
+<main>
+  <h1>Forgebridge Certificate Checkout</h1>
+  <p>Verified digital certificate with QR verification, issued after your free exam.</p>
+  <div class="price">USD 9.99</div>
+  <p class="muted">One-time payment via Paddle. No subscription. Taxes may apply.</p>
+  <p id="certLine" class="muted"></p>
+  <label for="email">Email for receipt and certificate</label>
+  <input id="email" type="email" autocomplete="email" placeholder="you@example.com">
+  <button id="payBtn" type="button">Pay USD 9.99</button>
+  <p id="status" role="status"></p>
+  <p class="muted">By paying you agree to our <a href="terms.html">Terms</a> and <a href="refund.html">Refund Policy</a>. See <a href="pricing.html">Pricing</a> and <a href="privacy.html">Privacy</a>.</p>
+  <p><a href="index.html">&larr; Back to Forgebridge</a></p>
+</main>
+<script>
+(function () {
+  var PADDLE_TOKEN = 'live_36aebebf4d02f6d8a7f8e04a599';
+  var PRICE_ID = 'pri_01mb1c06a9mzt2ef8fyggxrvp2';
+  var params = new URLSearchParams(window.location.search);
+  var cert = (params.get('cert') || '').trim();
+  var emailInput = document.getElementById('email');
+  var statusEl = document.getElementById('status');
+  var payBtn = document.getElementById('payBtn');
+  if (params.get('email')) emailInput.value = params.get('email').trim();
+  if (cert) document.getElementById('certLine').textContent = 'Certificate ID: ' + cert;
+  function markPaid(transactionId) {
+    try {
+      var records = JSON.parse(localStorage.getItem('ftb_records') || '[]');
+      var changed = false;
+      records.forEach(function (r) {
+        if (cert && r.id === cert) { r.paid = true; r.paddleTransaction = transactionId || ''; changed = true; }
+      });
+      if (changed) localStorage.setItem('ftb_records', JSON.stringify(records));
+    } catch (e) {}
+  }
+  if (window.Paddle) {
+    Paddle.Initialize({
+      token: PADDLE_TOKEN,
+      eventCallback: function (event) {
+        if (event.name === 'checkout.completed') {
+          var txn = event.data && (event.data.transaction_id || event.data.id);
+          markPaid(txn);
+          statusEl.textContent = 'Payment successful. Your certificate is now verified. You can return to Forgebridge to view it.';
+          payBtn.disabled = true;
+          payBtn.textContent = 'Paid';
+        } else if (event.name === 'checkout.closed') {
+          if (!payBtn.disabled) statusEl.textContent = 'Checkout closed. You have not been charged.';
+        }
+      }
+    });
+  }
+  payBtn.addEventListener('click', function () {
+    if (!window.Paddle) { statusEl.textContent = 'Payment is still loading. Please wait a moment and try again.'; return; }
+    var email = emailInput.value.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { statusEl.textContent = 'Please enter a valid email address.'; emailInput.focus(); return; }
+    statusEl.textContent = 'Opening secure Paddle checkout...';
+    var options = {
+      items: [{ priceId: PRICE_ID, quantity: 1 }],
+      customData: { certificate_id: cert, cert: cert, email: email },
+      settings: { displayMode: 'overlay', theme: 'light', locale: 'en' }
+    };
+    if (email) options.customer = { email: email };
+    Paddle.Checkout.open(options);
+  });
+})();
+</script>
+</body>
+</html>
