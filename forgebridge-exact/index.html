@@ -2,17 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
          lives outside the space's routes and fails auth. -->
     <link rel="icon" href="data:," />
-    <title>Forgebridge Technical Assessment</title>
+    <title>Forgebridge Technical Board — Free Trade Assessment & Certificate</title>
+    <meta name="description" content="Free 20-question online trade knowledge assessment across 34 trades. Pass 14 of 20 to receive a Forgebridge Technical Board certificate with QR verification. Knowledge assessment only — not a licence." />
+    <meta name="theme-color" content="#0a1e3c" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Forgebridge Technical Board" />
+    <meta property="og:description" content="Give Free Exam and Get Certificate for Your CV. 34 trades, 20 questions, pass 14 of 20." />
+    <meta property="og:url" content="https://forgebridge-technical-board.pages.dev/" />
+    <link rel="canonical" href="https://forgebridge-technical-board.pages.dev/" />
+    <link rel="preconnect" href="https://cdn.paddle.com" />
     
   <link rel="stylesheet" crossorigin href="./assets/index-sb6ctp01.css"><script src="./actions-shim.js"></script><script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script><script>
 window.__ftbPaddleReady=false;
-function __ftbInitPaddle(){if(window.__ftbPaddleReady||!window.Paddle)return;try{Paddle.Initialize({token:'live_1dc53ee2a06cc11791c45454de3',eventCallback:function(ev){if(ev&&ev.name==='checkout.completed'){try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length){var r=s.records[s.records.length-1];r.paid=true;localStorage.setItem('forgebridge-exact-v1',JSON.stringify(s));}}catch(e){} setTimeout(function(){location.reload()},800);}}});window.__ftbPaddleReady=true;}catch(e){}}
-window.__ftbPay=function(){__ftbInitPaddle();if(!window.Paddle){alert('Secure checkout is loading. Please try again in a few seconds.');return;}var rec=null;try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length)rec=s.records[s.records.length-1];}catch(e){}var opts={items:[{priceId:'pri_01mb1k0nb55d1v4wr7n12kbq14',quantity:1}],customData:rec?{certificate_id:rec.id||rec.certificateId||'',trade:rec.trade||''}:{}};if(rec&&rec.email)opts.customer={email:rec.email};Paddle.Checkout.open(opts);};
+function __ftbInitPaddle(){if(window.__ftbPaddleReady||!window.Paddle)return;try{Paddle.Initialize({token:'live_1dc53ee2a06cc11791c45454de3',eventCallback:function(ev){if(ev&&ev.name==='checkout.completed'){try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length){var e=s.records[s.records.length-1];var r=Array.isArray(e)?e[1]:e;if(r)r.paid=true;localStorage.setItem('forgebridge-exact-v1',JSON.stringify(s));}}catch(e){} setTimeout(function(){location.reload()},800);}}});window.__ftbPaddleReady=true;}catch(e){}}
+window.__ftbPay=function(){__ftbInitPaddle();if(!window.Paddle){alert('Secure checkout is loading. Please try again in a few seconds.');return;}var rec=null;try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length)var e=s.records[s.records.length-1];rec=Array.isArray(e)?e[1]:e;}catch(e){}var opts={items:[{priceId:'pri_01mb1k0nb55d1v4wr7n12kbq14',quantity:1}],customData:rec?{certificate_id:rec.certificateId||rec.id||'',trade:rec.trade||''}:{}};if(rec&&rec.email)opts.customer={email:rec.email};Paddle.Checkout.open(opts);};
 document.addEventListener('DOMContentLoaded',__ftbInitPaddle);
 </script><script type="module" crossorigin src="./assets/index-amrx5xzj.js"></script></head>
   <body>

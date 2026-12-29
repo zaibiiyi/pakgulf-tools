@@ -2520,7 +2520,7 @@ const handlers = {
     }
   }catch(e){}
   function persist(){
-    try{localStorage.setItem('forgebridge-exact-v1',JSON.stringify({attempts:[...attempts],records:[...records]}));}catch(e){}
+    try{localStorage.setItem('forgebridge-exact-v1',JSON.stringify({attempts:[...attempts],records:[...records],contactMessages,contactSeq}));}catch(e){}
   }
   const origFetch=window.fetch.bind(window);
   window.fetch=function(url,opts){
