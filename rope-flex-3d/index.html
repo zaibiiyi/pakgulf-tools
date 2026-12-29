@@ -4,48 +4,68 @@
 <title>Rope Flex 3D</title>
 <style>html,body{margin:0;padding:0;height:100%;background:#e6e6f5;overflow:hidden;font-family:sans-serif}
 #unity-container{position:fixed;inset:0}#unity-canvas{width:100%;height:100%;display:block}
-#bar-wrap{position:fixed;left:10%;right:10%;top:45%;height:18px;background:#c9c9e8;border-radius:9px;overflow:hidden}
+#bar-wrap{position:fixed;left:10%;right:10%;top:42%;height:18px;background:#c9c9e8;border-radius:9px;overflow:hidden}
 #bar{height:100%;width:0%;background:#5b5bd6;transition:width .2s}
-#msg{position:fixed;left:0;right:0;top:52%;text-align:center;color:#333;font-weight:bold}</style></head>
+#msg{position:fixed;left:4%;right:4%;top:48%;text-align:center;color:#333;font-weight:bold;font-size:17px;word-break:break-word}
+#err{position:fixed;left:4%;right:4%;top:56%;text-align:center;color:#b00020;font-weight:bold;font-size:15px;word-break:break-word}
+#retry{position:fixed;left:35%;right:35%;top:68%;padding:14px;font-size:17px;font-weight:bold;border:0;border-radius:12px;background:#5b5bd6;color:#fff;display:none}</style></head>
 <body><div id="unity-container"><canvas id="unity-canvas" tabindex="-1"></canvas></div>
-<div id="bar-wrap"><div id="bar"></div></div><div id="msg">Loading Rope Flex 3D…</div>
+<div id="bar-wrap"><div id="bar"></div></div><div id="msg">Loading Rope Flex 3D…</div><div id="err"></div>
+<button id="retry" onclick="location.reload()">Retry</button>
 <script>
-const bar=document.getElementById('bar'),msg=document.getElementById('msg');
-async function fetchParts(parts,onp){
-  let done=0;const texts=await Promise.all(parts.map(async p=>{
-    const r=await fetch(p);if(!r.ok)throw new Error(p+' '+r.status);
-    const t=await r.text();done++;onp(done/parts.length);return t;}));
-  return texts.join('');
+var bar=document.getElementById('bar'),msg=document.getElementById('msg'),errBox=document.getElementById('err');
+function showErr(e){var t=(e&&e.message)?e.message:String(e);errBox.textContent='Error: '+t;msg.textContent='Game could not start.';document.getElementById('retry').style.display='block';}
+window.addEventListener('error',function(ev){showErr(ev.message||ev.error||'script error');});
+window.addEventListener('unhandledrejection',function(ev){showErr(ev.reason||'promise error');});
+function setBar(p,label){bar.style.width=Math.round(p)+'%';if(label)msg.textContent=label;}
+// Sequential, low-memory: one chunk at a time, decode straight into a
+// pre-sized buffer, never join giant base64 strings, never load in parallel.
+async function loadFile(parts,gzSize,label,from,to){
+  var out=new Uint8Array(gzSize),off=0;
+  for(var i=0;i<parts.length;i++){
+    setBar(from+(to-from)*i/parts.length,'Loading '+label+' '+(i+1)+'/'+parts.length+'…');
+    var r=await fetch(parts[i]);
+    if(!r.ok)throw new Error(parts[i]+' HTTP '+r.status);
+    var txt=await r.text();
+    var bin=atob(txt);txt=null;
+    for(var j=0;j<bin.length;j++)out[off+j]=bin.charCodeAt(j);
+    off+=bin.length;bin=null;
+  }
+  if(off!==gzSize)throw new Error(label+' size mismatch '+off+'/'+gzSize);
+  setBar(to,'Unpacking '+label+'…');
+  if(typeof DecompressionStream==='undefined')throw new Error('Browser too old: DecompressionStream missing. Update iOS/Safari.');
+  var stream=new Blob([out]).stream().pipeThrough(new DecompressionStream('gzip'));
+  var buf=await new Response(stream).arrayBuffer();
+  out=null;
+  return new Uint8Array(buf);
 }
-function b64ToBytes(b64){const bin=atob(b64);const u=new Uint8Array(bin.length);
-  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
-async function gunzip(bytes){
-  const ds=new DecompressionStream('gzip');
-  const stream=new Blob([bytes]).stream().pipeThrough(ds);
-  return new Uint8Array(await new Response(stream).arrayBuffer());
-}
-(async()=>{
+(async function(){
  try{
-  const man=await (await fetch('manifest.json')).json();
-  const total=man.wasm.length+man.data.length+man.framework.length;let got=0;
-  const prog=n=>{bar.style.width=Math.round(70*(got+n)/total)+'%';};
-  const load=async parts=>{const t=await fetchParts(parts,f=>prog(f*parts.length));got+=parts.length;return gunzip(b64ToBytes(t));};
-  const [wasm,data,framework]=await Promise.all([load(man.wasm),load(man.data),load(man.framework)]);
-  bar.style.width='85%';msg.textContent='Starting game…';
-  const url=(bytes,type)=>URL.createObjectURL(new Blob([bytes],{type}));
-  const config={arguments:[],dataUrl:url(data,'application/octet-stream'),
+  var man=await (await fetch('manifest.json',{cache:'no-store'})).json();
+  // gz sizes: wasm 7537256, data 1520874, framework 86041 (manifest v2 may carry sizes)
+  var sizes=man.sizes||{wasm:7537256,data:1520874,framework:86041};
+  var framework=await loadFile(man.framework,sizes.framework,'engine',2,6);
+  var data=await loadFile(man.data,sizes.data,'game data',6,22);
+  var wasm=await loadFile(man.wasm,sizes.wasm,'game code',22,78);
+  setBar(82,'Starting game…');
+  function url(bytes,type){return URL.createObjectURL(new Blob([bytes],{type:type}));}
+  var config={arguments:[],dataUrl:url(data,'application/octet-stream'),
     frameworkUrl:url(framework,'text/javascript'),codeUrl:url(wasm,'application/wasm'),
     streamingAssetsUrl:'StreamingAssets',companyName:'Zetro Developer',
     productName:'Rope Flex 3D',productVersion:'1.0',
-    showBanner:(m,t)=>{if(t==='error'){msg.textContent=m;}}};
-  const canvas=document.querySelector('#unity-canvas');
-  const s=document.createElement('script');s.src='loader.js';
-  s.onload=()=>{createUnityInstance(canvas,config,p=>{
-      bar.style.width=(85+Math.round(15*p))+'%';
-    }).then(()=>{document.getElementById('bar-wrap').remove();msg.remove();})
-      .catch(e=>{msg.textContent='Error: '+e;});};
-  s.onerror=()=>{msg.textContent='Loader failed to load.';};
+    devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
+    showBanner:function(m,t){if(t==='error')showErr(m);}};
+  framework=null;data=null;wasm=null;
+  var canvas=document.querySelector('#unity-canvas');
+  var s=document.createElement('script');s.src='loader.js';
+  s.onload=function(){
+    if(typeof createUnityInstance==='undefined'){showErr('Unity loader missing');return;}
+    createUnityInstance(canvas,config,function(p){setBar(82+Math.round(18*p),'Starting game…');})
+      .then(function(){document.getElementById('bar-wrap').remove();msg.remove();errBox.remove();})
+      .catch(showErr);
+  };
+  s.onerror=function(){showErr('loader.js failed to load');};
   document.body.appendChild(s);
- }catch(e){msg.textContent='Loading error: '+e.message;}
+ }catch(e){showErr(e);}
 })();
 </script></body></html>
