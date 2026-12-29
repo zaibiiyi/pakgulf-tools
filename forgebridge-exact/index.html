@@ -9,7 +9,12 @@
     <link rel="icon" href="data:," />
     <title>Forgebridge Technical Assessment</title>
     
-  <link rel="stylesheet" crossorigin href="./assets/index-sb6ctp01.css"><script src="./actions-shim.js"></script><script type="module" crossorigin src="./assets/index-amrx5xzj.js"></script></head>
+  <link rel="stylesheet" crossorigin href="./assets/index-sb6ctp01.css"><script src="./actions-shim.js"></script><script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script><script>
+window.__ftbPaddleReady=false;
+function __ftbInitPaddle(){if(window.__ftbPaddleReady||!window.Paddle)return;try{Paddle.Initialize({token:'live_1dc53ee2a06cc11791c45454de3',eventCallback:function(ev){if(ev&&ev.name==='checkout.completed'){try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length){var r=s.records[s.records.length-1];r.paid=true;localStorage.setItem('forgebridge-exact-v1',JSON.stringify(s));}}catch(e){} setTimeout(function(){location.reload()},800);}}});window.__ftbPaddleReady=true;}catch(e){}}
+window.__ftbPay=function(){__ftbInitPaddle();if(!window.Paddle){alert('Secure checkout is loading. Please try again in a few seconds.');return;}var rec=null;try{var s=JSON.parse(localStorage.getItem('forgebridge-exact-v1')||'null');if(s&&s.records&&s.records.length)rec=s.records[s.records.length-1];}catch(e){}var opts={items:[{priceId:'pri_01mb1k0nb55d1v4wr7n12kbq14',quantity:1}],customData:rec?{certificate_id:rec.id||rec.certificateId||'',trade:rec.trade||''}:{}};if(rec&&rec.email)opts.customer={email:rec.email};Paddle.Checkout.open(opts);};
+document.addEventListener('DOMContentLoaded',__ftbInitPaddle);
+</script><script type="module" crossorigin src="./assets/index-amrx5xzj.js"></script></head>
   <body>
     <div
       data-generated-space-root=""
