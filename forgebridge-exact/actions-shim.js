@@ -2541,3 +2541,5 @@ const handlers = {
     return origFetch(url,opts);
   };
 })();
+
+/* forgebridge final */
