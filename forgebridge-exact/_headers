@@ -1,0 +1,11 @@
+# Cloudflare Pages: hashed assets (js/css/img/fonts) are immutable.
+# NOTE: gzip/brotli cannot be set here; Cloudflare Pages compresses
+# text assets automatically. Do NOT add Content-Encoding manually.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/actions-shim.js
+  Cache-Control: public, max-age=3600, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/
+  Cache-Control: public, max-age=0, must-revalidate
